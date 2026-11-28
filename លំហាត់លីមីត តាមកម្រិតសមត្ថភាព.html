@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>លំហាត់លីមីត តាមកម្រិតសមត្ថភាព</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f7f9fc;--ink:#14213d;--muted:#51607a;--card:#fff;--blue:#1d4ed8;--amber:#b45309;--green:#0f7a4d;--red:#b91c1c;--line:#c7d3e6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0e1627;--ink:#e8eefc;--muted:#9db0d1;--card:#14203a;--blue:#7aa2ff;--amber:#f6b35c;--green:#4ade9a;--red:#ff8a8a;--line:#2a3b5d;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0e1627;--ink:#e8eefc;--muted:#9db0d1;--card:#14203a;--blue:#7aa2ff;--amber:#f6b35c;--green:#4ade9a;--red:#ff8a8a;--line:#2a3b5d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans Khmer","Khmer OS Battambang",system-ui,sans-serif;line-height:1.9;font-size:17px}
+main{max-width:680px;margin:0 auto;padding:20px 16px 56px}
+h1{font-size:clamp(32px,8vw,48px);line-height:1.5;margin:4px 0;font-weight:800;color:var(--blue)}
+h2{font-size:22px;margin:0 0 8px;font-weight:800;line-height:1.6}
+header p{margin:0;color:var(--muted)}
+#app{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px}
+p{margin:8px 0}
+.m{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.2em}
+.qa{font-size:20px;margin:12px 0;padding:12px 14px;border-left:4px solid var(--blue)}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
+.meta{color:var(--muted);font-size:15px}
+.lv0{color:var(--green)}.lv1{color:var(--amber)}.lv2{color:var(--red)}
+button{font:inherit;color:var(--ink);cursor:pointer}
+button.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:10px 16px;min-height:48px;border:2px solid var(--line);border-radius:10px;background:var(--card)}
+button.opt:hover:not(:disabled){border-color:var(--blue)}
+button.opt:disabled{cursor:default}
+button.opt.ok{border-color:var(--green);background:color-mix(in srgb,var(--green) 18%,var(--card))}
+button.opt.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 18%,var(--card))}
+button.go{padding:10px 24px;min-height:48px;border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:600}
+button.sec{padding:6px 14px;min-height:40px;border:1px solid var(--line);border-radius:8px;background:transparent}
+.fb{border-radius:10px;padding:4px 14px;margin:12px 0;border:1px solid var(--line)}.fb.good{border-color:var(--green)}.fb.bad{border-color:var(--red)}
+.note{border-left:4px solid var(--amber);padding:2px 14px;margin:12px 0}
+input[type=text]{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+table{border-collapse:collapse;width:100%}td{border:1px solid var(--line);padding:6px 12px}
+details{margin-top:18px;color:var(--muted)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<header><p>គណិតវិទ្យា ថ្នាក់ទី១១</p><h1>លំហាត់លីមីត</h1><p>លំហាត់ផ្លាស់ប្តូរកម្រិតតាមសមត្ថភាពរបស់អ្នក</p></header>
+<section id="app" aria-live="polite"></section>
+</main>
+<script>
+(function(){
+var UP=3,DOWN=2,KEY='lim1-progress',LV=['ងាយ','មធ្យម','ពិបាក'],PL=['e1','e2','m1','m2','h1'];
+function L(a,e){return '<span class="m">lim<sub>x→'+a+'</sub> '+e+' = ?</span>';}
+var Q=[
+['e1',0,L('3','(2x + 1)'),['5','6','7','9'],2,'ជំនួស x = 3 ត្រង់ៗ','2(3) + 1 = 7'],
+['e2',0,L('2','x²'),['2','4','6','8'],1,'ជំនួស x = 2','2² = 4'],
+['e3',0,L('0','(5x + 4)'),['0','4','5','9'],1,'ជំនួស x = 0','5(0) + 4 = 4'],
+['e4',0,L('1','(x² + x + 1)'),['1','2','3','4'],2,'ជំនួស x = 1','1 + 1 + 1 = 3'],
+['e5',0,L('5','7'),['0','5','7','12'],2,'លីមីតនៃចំនួនថេរ ស្មើចំនួនថេរនោះ','លីមីតនៃ 7 គឺ 7'],
+['m1',1,L('2','(x² − 4)/(x − 2)'),['0','2','4','មិនមាន'],2,'ដាក់កត្តា x² − 4 = (x − 2)(x + 2) រួចសម្រួល','សម្រួលបាន x + 2 → 2 + 2 = 4'],
+['m2',1,L('3','(x² − 9)/(x − 3)'),['3','6','9','0'],1,'ដាក់កត្តា x² − 9 = (x − 3)(x + 3)','សម្រួលបាន x + 3 → 3 + 3 = 6'],
+['m3',1,L('1','(x² − 1)/(x − 1)'),['0','1','2','មិនមាន'],2,'ដាក់កត្តា (x − 1)(x + 1)','សម្រួលបាន x + 1 → 1 + 1 = 2'],
+['m4',1,L('−1','(x² − 1)/(x + 1)'),['−2','0','2','មិនមាន'],0,'ដាក់កត្តា (x − 1)(x + 1) រួចសម្រួល (x + 1)','សម្រួលបាន x − 1 → −1 − 1 = −2'],
+['m5',1,L('0','(x² + 3x)/x'),['0','3','x','មិនមាន'],1,'ដកកត្តារួម x ចេញពីភាគយក','x(x + 3)/x = x + 3 → 3'],
+['h1',2,L('0','|x|/x'),['−1','1','0','មិនមាន'],3,'ពិនិត្យលីមីតខាងឆ្វេង និងខាងស្តាំ','ខាងឆ្វេងបាន −1 ខាងស្តាំបាន 1 មិនស្មើគ្នា → លីមីតមិនមាន'],
+['h2',2,L('2','(x² − 5x + 6)/(x − 2)'),['−1','0','1','មិនមាន'],0,'ដាក់កត្តា x² − 5x + 6 = (x − 2)(x − 3)','សម្រួលបាន x − 3 → 2 − 3 = −1'],
+['h3',2,L('0','1/x'),['0','1','−1','មិនមាន'],3,'ខាងឆ្វេង x ជាអវិជ្ជមាន ខាងស្តាំ x ជាវិជ្ជមាន','តម្លៃកើនធំគ្មានដែនកំណត់ ហើយសញ្ញាខុសគ្នាសងខាង → លីមីតមិនមាន'],
+['h4',2,L('9','(√x − 3)/(x − 9)'),['1/3','1/6','0','1/9'],1,'សរសេរ x − 9 = (√x − 3)(√x + 3)','សម្រួលបាន 1/(√x + 3) → 1/(3 + 3) = 1/6'],
+['h5',2,'<span class="m">f(x) = 2x − 1 ពេល x &lt; 2 និង f(x) = x + 1 ពេល x ≥ 2<br>lim<sub>x→2</sub> f(x) = ?</span>',['2','3','4','មិនមាន'],1,'គណនាលីមីតខាងឆ្វេង និងខាងស្តាំ ដោយប្រើរូបមន្តរៀងៗខ្លួន','ខាងឆ្វេង 2(2) − 1 = 3 ខាងស្តាំ 2 + 1 = 3 ស្មើគ្នា → 3']
+];
+var $=document.getElementById('app'),armed=false;
+function byId(id){return Q.filter(function(q){return q[0]===id;})[0];}
+function fresh(n){return {nick:n||'',phase:'intro',level:0,up:0,down:0,log:[],cur:null,sel:null,hint:false,fb:'',banner:''};}
+function load(){try{var v=localStorage.getItem(KEY);return v?JSON.parse(v):null;}catch(e){return null;}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+var S=load()||fresh();
+function done(id){return S.log.some(function(x){return x.id===id;});}
+function nOk(){return S.log.filter(function(x){return x.ok;}).length;}
+function code(){return 'LIM1|'+(S.nick||'-')+'|'+nOk()+'/'+S.log.length+'|'+LV[S.level]+'|'+S.log.map(function(x){return x.id+(x.ok?'+':'-');}).join(',');}
+function codeBox(){return '<input type="text" id="code" readonly value="'+code()+'" aria-label="កូដលទ្ធផល"><p><button class="sec" data-act="copy">ចម្លងកូដ</button> <span id="cm"></span></p>';}
+function pick(){
+  var o=[S.level,S.level+1,S.level-1,S.level+2,S.level-2];
+  for(var i=0;i<o.length;i++){
+    if(o[i]<0||o[i]>2)continue;
+    var c=Q.filter(function(q){return q[1]===o[i]&&!done(q[0]);});
+    if(c.length){S.cur=c[Math.floor(Math.random()*c.length)][0];return;}
+  }
+  S.phase='done';S.cur=null;
+}
+function intro(){
+  return '<h2>សូមស្វាគមន៍</h2><p>ចាប់ផ្តើមដោយសំណួរវាយតម្លៃ ៥ ដើម្បីកំណត់កម្រិតរបស់អ្នក។ បន្ទាប់មកលំហាត់នឹងប្តូរកម្រិតដោយខ្លួនឯង៖ ត្រូវ '+UP+' ជាប់គ្នា ឡើងកម្រិត ហើយខុស '+DOWN+' ជាប់គ្នា ចុះកម្រិត។</p>'
+  +'<label for="nick"><b>ឈ្មោះហៅក្រៅ ឬលេខកូដសិស្ស</b></label><input type="text" id="nick" maxlength="20" value="'+S.nick.replace(/"/g,'')+'" placeholder="ឧ. S07">'
+  +'<div class="note"><p>កុំប្រើឈ្មោះពិត។ ការរីកចម្រើនត្រូវបានរក្សាទុកក្នុងឧបករណ៍នេះ អ្នកអាចបិទ ហើយត្រឡប់មកធ្វើបន្តបាន។</p></div>'
+  +'<button class="go" data-act="start">ចាប់ផ្តើម</button>';
+}
+function fin(){
+  var rows='';
+  for(var l=0;l<3;l++){var t=Q.filter(function(q){return q[1]===l;}).length,k=S.log.filter(function(x){return x.ok&&byId(x.id)[1]===l;}).length;rows+='<tr><td class="lv'+l+'">'+LV[l]+'</td><td>'+k+' / '+t+'</td></tr>';}
+  return '<h2>ចប់ហើយ! 🎉</h2><p>ពិន្ទុសរុប៖ <b>'+nOk()+' / '+Q.length+'</b></p><table>'+rows+'</table>'
+  +'<h2 style="margin-top:18px">កូដលទ្ធផលសម្រាប់ផ្ញើទៅគ្រូ</h2>'+codeBox();
+}
+function view(){
+  if(S.phase==='intro')return intro();
+  if(S.phase==='done')return fin()+foot();
+  var q=byId(S.cur),n=S.log.length,ans=S.sel!==null,ok=S.sel===q[4];
+  var h='<div class="bar"><i style="width:'+Math.round(n/Q.length*100)+'%"></i></div><p class="meta">'
+   +(S.phase==='place'?'វាយតម្លៃដំបូង '+(ans?n:n+1)+' / 5':'កម្រិត៖ <b class="lv'+S.level+'">'+LV[S.level]+'</b> · ត្រូវជាប់គ្នា '+S.up+'/'+UP)+' · ធ្វើរួច '+n+' / '+Q.length+'</p>';
+  if(S.banner&&!ans)h+='<div class="note"><p>'+S.banner+'</p></div>';
+  h+='<div class="qa">'+q[2]+'</div>';
+  q[3].forEach(function(o,i){var c='opt';if(ans){if(i===q[4])c+=' ok';else if(i===S.sel)c+=' no';}
+    h+='<button class="'+c+'" data-act="ans" data-i="'+i+'"'+(ans?' disabled':'')+'>'+['ក','ខ','គ','ឃ'][i]+'. '+o+'</button>';});
+  if(!ans){h+=S.hint?'<div class="note"><p><b>គន្លឹះ៖</b> '+q[5]+'</p></div>':'<button class="sec" data-act="hint">បង្ហាញគន្លឹះ</button>';}
+  else{
+    h+='<div class="fb '+(ok?'good':'bad')+'"><p><b>'+(ok?'✓ ត្រូវហើយ!':'✗ មិនទាន់ត្រូវទេ')+'</b></p>'+(ok?'':'<p>គន្លឹះ៖ '+q[5]+'</p>')+'<p>ដំណោះស្រាយ៖ <span class="m">'+q[6]+'</span></p>'+(S.fb?'<p><b>'+S.fb+'</b></p>':'')+'</div>'
+     +'<button class="go" data-act="next">'+(n>=Q.length?'មើលលទ្ធផល':'សំណួរបន្ទាប់')+'</button>';
+  }
+  return h+foot();
+}
+function foot(){return '<details><summary>កូដលទ្ធផលបច្ចុប្បន្ន</summary>'+codeBox()+'</details><p><button class="sec" data-act="reset">លុបការរីកចម្រើន</button></p>';}
+function render(){armed=false;$.innerHTML=view();}
+function answer(i){
+  var q=byId(S.cur),ok=i===q[4];S.sel=i;S.log.push({id:q[0],ok:ok});
+  if(S.phase==='practice'){
+    if(ok){S.up++;S.down=0;if(S.up>=UP){if(S.level<2){S.level++;S.fb='🎉 ត្រូវ '+UP+' ជាប់គ្នា! ឡើងទៅកម្រិត '+LV[S.level];}S.up=0;}}
+    else{S.down++;S.up=0;if(S.down>=DOWN){if(S.level>0){S.level--;S.fb='ខុស '+DOWN+' ជាប់គ្នា។ ចុះមកកម្រិត '+LV[S.level]+' ដើម្បីពង្រឹងមូលដ្ឋាន';}S.down=0;}}
+  }
+  save();render();
+}
+function next(){
+  S.sel=null;S.hint=false;S.fb='';S.banner='';
+  if(S.phase==='place'){
+    var r=PL.filter(function(id){return !done(id);});
+    if(r.length)S.cur=r[0];
+    else{var c=nOk();S.level=c<=2?0:(c<=4?1:2);S.phase='practice';S.banner='ពិន្ទុវាយតម្លៃដំបូង '+c+' / 5។ កម្រិតចាប់ផ្តើម៖ '+LV[S.level];pick();}
+  }else pick();
+  save();render();
+}
+$.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act;
+  if(a==='start'){S.phase='place';S.cur=PL[0];save();render();}
+  else if(a==='ans')answer(+b.dataset.i);
+  else if(a==='hint'){S.hint=true;save();render();}
+  else if(a==='next')next();
+  else if(a==='copy'){
+    var el=document.getElementById('code'),m=document.getElementById('cm');el.select();
+    function okc(){m.textContent='បានចម្លង ✓';}
+    try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(el.value).then(okc,function(){m.textContent='សូមចុចចម្លងដោយដៃ';});}else{document.execCommand('copy');okc();}}catch(x){m.textContent='សូមចុចចម្លងដោយដៃ';}
+  }
+  else if(a==='reset'){
+    if(!armed){armed=true;b.textContent='ចុចម្តងទៀតដើម្បីបញ្ជាក់';return;}
+    S=fresh(S.nick);save();render();
+  }
+});
+$.addEventListener('input',function(e){if(e.target.id==='nick'){S.nick=e.target.value.slice(0,20);save();}});
+render();
+})();
+</script>
+</body>
+</html>
